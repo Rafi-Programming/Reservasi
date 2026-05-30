@@ -277,14 +277,13 @@ document.querySelector("form").addEventListener("submit", async (e) => {
     .from("reservations")
     .insert([data]);
 
-  if(error){
-    alert("Gagal mengirim!");
-    console.log(error);
-  } else {
-    alert("Reservation berhasil dikirim!");
-    e.target.reset();
-  }
-});
+if(error){
+  console.log("ERROR SUPABASE:", error);
+  alert(error.message);
+} else {
+  alert("Reservation berhasil dikirim!");
+  e.target.reset();
+}
 </script>
 
 </body>
